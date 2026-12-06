@@ -762,10 +762,9 @@ auto Board::checkNeighbourhood(const int nIndex) const -> QList<int> {
   auto nMoves = static_cast<quint8>(m_jsBoard.at(nIndex).toString().size());
   // qDebug() << "Sel:" << getStringCoordFromIndex(nIndex) << " Mov:" << nMoves;
 
-  QString sField;
   for (int dir = 0; dir < m_DIRS.size(); dir++) {
     for (int range = 1; range <= nMoves; range++) {
-      sField = m_jsBoard.at(nIndex + m_DIRS.at(dir) * range).toString();
+      QString sField = m_jsBoard.at(nIndex + m_DIRS.at(dir) * range).toString();
       if (!sField.isEmpty() && range < nMoves) {
         // qDebug() << "Route blocked";
         break;
@@ -815,14 +814,12 @@ auto Board::getLegalMoves(const QString &sID, const bool bStonesLeft,
   QJsonArray move;
   QJsonArray jsMoves;
   int nField = -1;
-  int nTo;
-  QString s;
 
   for (int nRow = 0; nRow < m_BoardDimensions.y(); nRow++) {
     for (int nCol = 0; nCol < m_BoardDimensions.x(); nCol++) {
       nField++;
-      nTo = this->getIndexFromField(nField);
-      s = m_jsBoard.at(nTo).toString();
+      int nTo = this->getIndexFromField(nField);
+      QString s = m_jsBoard.at(nTo).toString();
       if (Settings::FIELD_OUT != s && Settings::FIELD_PAD != s) {
         if (s.isEmpty() && bStonesLeft) {  // Set stone on empty field
           varMove.clear();
@@ -882,13 +879,13 @@ void Board::printDebugFields() const {
   qDebug() << "BOARD:";
   QString sLine;
   int nField = -1;
-  QString s;
 
   for (int nRow = 0; nRow < m_BoardDimensions.y(); nRow++) {
     sLine.clear();
     for (int nCol = 0; nCol < m_BoardDimensions.x(); nCol++) {
       nField++;
-      s = "(" + m_jsBoard.at(this->getIndexFromField(nField)).toString() + ")";
+      QString s =
+          "(" + m_jsBoard.at(this->getIndexFromField(nField)).toString() + ")";
       if (QString("(" + Settings::FIELD_OUT + ")") == s) {
         s = Settings::FIELD_OUT + Settings::FIELD_OUT;
       }

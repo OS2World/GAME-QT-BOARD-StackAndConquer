@@ -99,7 +99,10 @@ auto main(int argc, char *argv[]) -> int {
 
   // Create folder including possible parent directories (mkPATH)
   if (!userDataDir.exists()) {
-    userDataDir.mkpath(userDataDir.absolutePath());
+    if (!userDataDir.mkpath(userDataDir.absolutePath())) {
+      qWarning() << "Couldn't create userDataDir:"
+                 << userDataDir.absolutePath();
+    }
   }
 
   const QString sDebugFile(QStringLiteral("debug.log"));

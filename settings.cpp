@@ -71,7 +71,9 @@ void Settings::copyDefaultStyles() {
   QFileInfo fi(m_settings.fileName());
   QDir confDir(fi.absolutePath());
   if (!confDir.exists()) {
-    confDir.mkpath(confDir.absolutePath());
+    if (!confDir.mkpath(confDir.absolutePath())) {
+      qWarning() << "Couldn't create confDir:" << confDir.absolutePath();
+    }
   }
 
   QFile stylefile(confDir.absolutePath() + "/standard-style" + CONF_FILE_EXT);
@@ -82,7 +84,7 @@ void Settings::copyDefaultStyles() {
       stylefile.setPermissions(stylefile.permissions() |
                                QFileDevice::WriteUser);
     } else {
-      qWarning() << "Couldn't create style file: " << stylefile.fileName();
+      qWarning() << "Couldn't create style file:" << stylefile.fileName();
     }
   }
 
@@ -93,7 +95,7 @@ void Settings::copyDefaultStyles() {
       stylefile.setPermissions(stylefile.permissions() |
                                QFileDevice::WriteUser);
     } else {
-      qWarning() << "Couldn't create style file: " << stylefile.fileName();
+      qWarning() << "Couldn't create style file:" << stylefile.fileName();
     }
   }
 }

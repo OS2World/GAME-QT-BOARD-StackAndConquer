@@ -19,8 +19,8 @@ class GenerateBoard {
  private:
   static auto checkCmdArgs(const QStringList &cmdArgs,
                            const QString &sBoardInExt)
-      -> QPair<QFileInfo, QFileInfo>;
-  static void loopFiles(const QPair<QFileInfo, QFileInfo> &fiInOut,
+      -> std::pair<QFileInfo, QFileInfo>;
+  static void loopFiles(const std::pair<QFileInfo, QFileInfo> &fiInOut,
                         const QString &sBoardInExt, const QString &sBoardOutExt,
                         const QString &sIN, const QString &sOUT);
   static auto generateBoard(QFile *pInput, QFile *pOutput, const QString &sIN,

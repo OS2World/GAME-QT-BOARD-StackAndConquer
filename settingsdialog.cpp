@@ -516,7 +516,7 @@ void SettingsDialog::changedStyle(int nIndex) {
       return;
     }
 
-    if (!sFileName.toLower().endsWith(QStringLiteral("-style"))) {
+    if (!sFileName.endsWith(QStringLiteral("-style"), Qt::CaseInsensitive)) {
       sFileName += QStringLiteral("-style");
     }
 

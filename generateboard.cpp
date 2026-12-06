@@ -23,7 +23,7 @@ void GenerateBoard::startGeneration(const QStringList &cmdArgs,
 
 auto GenerateBoard::checkCmdArgs(const QStringList &cmdArgs,
                                  const QString &sBoardInExt)
-    -> QPair<QFileInfo, QFileInfo> {
+    -> std::pair<QFileInfo, QFileInfo> {
   if (cmdArgs.isEmpty()) {
     qWarning() << "Please specify input (can be file *" + sBoardInExt +
                       " or "
@@ -39,7 +39,7 @@ auto GenerateBoard::checkCmdArgs(const QStringList &cmdArgs,
     exit(-1);
   }
 
-  QPair<QFileInfo, QFileInfo> fiInOut;
+  std::pair<QFileInfo, QFileInfo> fiInOut;
   fiInOut.first = QFileInfo(cmdArgs.at(0).trimmed());
 
   if (cmdArgs.size() > 1) {
@@ -57,7 +57,7 @@ auto GenerateBoard::checkCmdArgs(const QStringList &cmdArgs,
 // ---------------------------------------------------------------------------
 // ---------------------------------------------------------------------------
 
-void GenerateBoard::loopFiles(const QPair<QFileInfo, QFileInfo> &fiInOut,
+void GenerateBoard::loopFiles(const std::pair<QFileInfo, QFileInfo> &fiInOut,
                               const QString &sBoardInExt,
                               const QString &sBoardOutExt, const QString &sIN,
                               const QString &sOUT) {
@@ -122,7 +122,6 @@ auto GenerateBoard::generateBoard(QFile *pInput, QFile *pOutput,
 
   QTextStream in(pInput);
   QList<QString> listBoard;
-  QString sLine;
   bool bOk(true);
   quint16 nCountAllFields(0);
   int nRows(-1);
@@ -132,7 +131,7 @@ auto GenerateBoard::generateBoard(QFile *pInput, QFile *pOutput,
 
   while (!in.atEnd()) {
     nRows++;
-    sLine = in.readLine().trimmed();
+    QString sLine = in.readLine().trimmed();
     if (sLine.isEmpty()) {
       break;
     }

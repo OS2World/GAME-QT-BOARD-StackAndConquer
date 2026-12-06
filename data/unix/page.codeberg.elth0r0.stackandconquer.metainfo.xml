@@ -36,8 +36,14 @@
     <binary>stackandconquer</binary>
   </provides>
 
-  <content_rating type="oars-1.0" />
+  <content_rating type="oars-1.1" />
 
+  <requires>
+    <display_length compare="ge">768</display_length>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </requires>
+  
   <languages>
     <lang percentage="100">de</lang>
     <lang percentage="100">en</lang>
