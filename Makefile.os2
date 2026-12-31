@@ -1,0 +1,89 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtSvgWidgets -I$(QT)/include/QtSvg -I$(QT)/include/QtQml -I$(QT)/include/QtQmlIntegration -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+            '-DAPP_NAME="StackAndConquer"' '-DAPP_VERSION="0.12.0"' '-DAPP_COPY="(C) 2015-present Thorsten Roth"' '-DAPP_DESC="Challenging tower conquest board game"'
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6SvgWidgets_dll -lQt6Svg_dll -lQt6Qml_dll -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = main.obj stackandconquer.obj game.obj board.obj player.obj settings.obj settingsdialog.obj opponentjs.obj generateboard.obj moc_stackandconquer.obj moc_game.obj moc_board.obj moc_player.obj moc_settings.obj moc_settingsdialog.obj moc_opponentjs.obj qrc_data.obj qrc_rules.obj qrc_qm.obj
+
+stackandconquer.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	$(QT)/bin/lrelease.exe -silent lang/stackandconquer_de.ts -qm lang/stackandconquer_de.qm
+	$(QT)/bin/lrelease.exe -silent lang/stackandconquer_it.ts -qm lang/stackandconquer_it.qm
+	$(QT)/bin/lrelease.exe -silent lang/stackandconquer_ja_JP.ts -qm lang/stackandconquer_ja_JP.qm
+	$(QT)/bin/lrelease.exe -silent lang/stackandconquer_nl.ts -qm lang/stackandconquer_nl.qm
+	$(QT)/bin/lrelease.exe -silent lang/stackandconquer_pl.ts -qm lang/stackandconquer_pl.qm
+	$(QT)/bin/lrelease.exe -silent lang/stackandconquer_ru.ts -qm lang/stackandconquer_ru.qm
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+main.obj: main.cpp ui_stackandconquer.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ main.cpp
+
+stackandconquer.obj: stackandconquer.cpp ui_stackandconquer.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ stackandconquer.cpp
+
+game.obj: game.cpp ui_stackandconquer.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ game.cpp
+
+board.obj: board.cpp ui_stackandconquer.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ board.cpp
+
+player.obj: player.cpp ui_stackandconquer.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ player.cpp
+
+settings.obj: settings.cpp ui_stackandconquer.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ settings.cpp
+
+settingsdialog.obj: settingsdialog.cpp ui_stackandconquer.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ settingsdialog.cpp
+
+opponentjs.obj: opponentjs.cpp ui_stackandconquer.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ opponentjs.cpp
+
+generateboard.obj: generateboard.cpp ui_stackandconquer.h ui_settingsdialog.h
+	g++ $(CXXFLAGS) -c -o $@ generateboard.cpp
+
+moc_stackandconquer.cpp: stackandconquer.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtSvgWidgets -I$(QT)/include/QtSvg -I$(QT)/include/QtQml -I$(QT)/include/QtQmlIntegration -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets $< -o $@
+
+moc_game.cpp: game.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtSvgWidgets -I$(QT)/include/QtSvg -I$(QT)/include/QtQml -I$(QT)/include/QtQmlIntegration -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets $< -o $@
+
+moc_board.cpp: board.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtSvgWidgets -I$(QT)/include/QtSvg -I$(QT)/include/QtQml -I$(QT)/include/QtQmlIntegration -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets $< -o $@
+
+moc_player.cpp: player.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtSvgWidgets -I$(QT)/include/QtSvg -I$(QT)/include/QtQml -I$(QT)/include/QtQmlIntegration -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets $< -o $@
+
+moc_settings.cpp: settings.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtSvgWidgets -I$(QT)/include/QtSvg -I$(QT)/include/QtQml -I$(QT)/include/QtQmlIntegration -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets $< -o $@
+
+moc_settingsdialog.cpp: settingsdialog.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtSvgWidgets -I$(QT)/include/QtSvg -I$(QT)/include/QtQml -I$(QT)/include/QtQmlIntegration -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets $< -o $@
+
+moc_opponentjs.cpp: opponentjs.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtSvgWidgets -I$(QT)/include/QtSvg -I$(QT)/include/QtQml -I$(QT)/include/QtQmlIntegration -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets $< -o $@
+
+ui_stackandconquer.h: stackandconquer.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_settingsdialog.h: settingsdialog.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+qrc_data.cpp: data/data.qrc qm
+	$(QT)/bin/rcc.exe -name data data/data.qrc -o $@
+
+qrc_rules.cpp: lang/rules.qrc qm
+	$(QT)/bin/rcc.exe -name rules lang/rules.qrc -o $@
+
+qrc_qm.cpp: lang/qm.qrc qm
+	$(QT)/bin/rcc.exe -name qm lang/qm.qrc -o $@

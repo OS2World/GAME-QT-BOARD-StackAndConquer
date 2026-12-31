@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2015-2025 Thorsten Roth
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+#include <QLoggingCategory>
+#include "os2keys.h"
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QDebug>
@@ -26,7 +28,10 @@ auto main(int argc, char *argv[]) -> int {
   QApplication::setStyle("Fusion");  // Supports dark scheme on Win 10/11
 #endif
 
+  // OS/2: the QML JavaScript JIT crashes there
+  qputenv("QV4_FORCE_INTERPRETER", "1");
   QApplication app(argc, argv);
+  new Os2Keys(&app);
   app.setApplicationName(QStringLiteral(APP_NAME));
   app.setApplicationVersion(QStringLiteral(APP_VERSION));
   app.setApplicationDisplayName(QStringLiteral(APP_NAME));
@@ -106,7 +111,10 @@ auto main(int argc, char *argv[]) -> int {
   }
 
   const QString sDebugFile(QStringLiteral("debug.log"));
-  setupLogger(userDataDir.absolutePath() + "/" + sDebugFile,
+  // OS/2: the debug log (a message handler writing to a file) damaged the heap
+  // and crashed the game after a few moves, so debug messages are switched off
+  QLoggingCategory::setFilterRules(QStringLiteral("default.debug=false\njs.debug=false"));
+  if (false) setupLogger(userDataDir.absolutePath() + "/" + sDebugFile,
               app.applicationName(), app.applicationVersion());
 
   if (cmdparser.isSet(enableDebug)) {

@@ -1,3 +1,16 @@
+# Stack And Conquer for ArcaOS and OS/2 (Qt 6)
+
+A board game of building and conquering towers, against the computer or a friend.
+
+* Original: https://github.com/ElTh0r0/stackandconquer, version 0.12.0.
+* Licence: GPL-3.0 (COPYING).
+* **Alt+Enter** switches between full screen and window, **Ctrl+X** quits.
+* Needs the `qt6-qtbase`, `qt6-qtbase-gui` and `libcx` packages.
+* Build on ArcaOS with `compile.cmd` (needs `gcc-c++`, `make`, `qt6-qtbase-devel`).
+* Tried only in an ArcaOS virtual machine.
+
+---
+
 # StackAndConquer
 Repository: https://codeberg.org/ElTh0r0/stackandconquer
 

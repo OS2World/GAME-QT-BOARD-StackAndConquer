@@ -876,6 +876,7 @@ auto Board::getLegalMoves(const QString &sID, const bool bStonesLeft,
 // ---------------------------------------------------------------------------
 
 void Board::printDebugFields() const {
+  return;  // OS/2: with this debug print the game crashed after a few moves (heap damaged)
   qDebug() << "BOARD:";
   QString sLine;
   int nField = -1;
